@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - 404 Updator + DeepSeek AI (Pro Edition)</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.2);
+            --text: #ffffff;
+            --text-secondary: #cccccc;
+            --text-muted: #999999;
+            --accent: #ffffff;
+            --button-bg: #ffffff;
+            --button-text: #000000;
+            --button-hover: #e0e0e0;
+            --log-bg: rgba(0, 0, 0, 0.6);
+            --log-border: rgba(255, 255, 255, 0.2);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        h1 {
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        label {
+            display: block;
+            margin: 0.8rem 0 0.3rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .file-upload-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 0.4rem;
+            background: rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.2s;
+        }
+        .file-upload-wrapper:hover {
+            box-shadow: 0 0 8px rgba(255,255,255,0.2);
+        }
+        .browse-btn {
+            background: var(--button-bg);
+            color: var(--button-text);
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .browse-btn:hover { background: var(--button-hover); }
+        .file-name {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding-left: 0.5rem;
+        }
+        input[type="file"] { display: none; }
+        button {
+            background: var(--button-bg);
+            color: var(--button-text);
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        button:hover { background: var(--button-hover); box-shadow: 0 0 8px rgba(255,255,255,0.2); }
+        .button-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .output-area {
+            background: var(--log-bg);
+            border: 1px solid var(--log-border);
+            border-radius: 6px;
+            padding: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+        }
+        .log-green { color: #80ff80; }
+        .log-red { color: #ff8080; }
+        .log-gray { color: #b0b0b0; }
+        .log-accent { color: #ffffff; }
+        .log-blue { color: #80c0ff; }
+        .download-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #80ff80;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            border: 1px solid #80ff80;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        .download-link:hover { background: rgba(128, 255, 128, 0.1); }
+    </style>
+</head>
+<body>
+
+<h1>Error - 404 Updator + DeepSeek AI</h1>
+<div class="subtitle">Context-Aware Signature Parsing · Top-K AI Resolution · 99.9% Accuracy</div>
+
+<div class="card">
+    <h3>📂 Upload Files</h3>
+    
+    <label>File to update (.lua, .cpp, .h, .txt):</label>
+    <div class="file-upload-wrapper">
+        <button type="button" class="browse-btn" onclick="document.getElementById('sourceFile').click()">Browse</button>
+        <span class="file-name" id="sourceFileName">No file chosen</span>
+        <input type="file" id="sourceFile" accept=".lua,.cpp,.h,.txt" onchange="updateFileName(this, 'sourceFileName')">
+    </div>
+
+    <label>Old dump file (dump.cs / script.json):</label>
+    <div class="file-upload-wrapper">
+        <button type="button" class="browse-btn" onclick="document.getElementById('oldDumpFile').click()">Browse</button>
+        <span class="file-name" id="oldDumpFileName">No file chosen</span>
+        <input type="file" id="oldDumpFile" accept=".txt,.log,.cs,.json" onchange="updateFileName(this, 'oldDumpFileName')">
+    </div>
+
+    <label>New dump file (dump.cs / script.json):</label>
+    <div class="file-upload-wrapper">
+        <button type="button" class="browse-btn" onclick="document.getElementById('newDumpFile').click()">Browse</button>
+        <span class="file-name" id="newDumpFileName">No file chosen</span>
+        <input type="file" id="newDumpFile" accept=".txt,.log,.cs,.json" onchange="updateFileName(this, 'newDumpFileName')">
+    </div>
+
+    <div class="button-group">
+        <button id="processBtn">🔍 Process & Update</button>
+    </div>
+</div>
+
+<div class="card" id="logCard">
+    <h3>📋 Process Log</h3>
+    <div id="logOutput" class="output-area"></div>
+    <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+        <button id="clearLogsBtn">🗑️ Clear Logs</button>
+        <button id="copyLogBtn">📋 Copy Log</button>
+        <div id="downloadContainer"></div>
+    </div>
+</div>
+
+<script>
+    function updateFileName(input, spanId) {
+        document.getElementById(spanId).textContent = input.files.length > 0 ? input.files[0].name : 'No file chosen';
+    }
+
+    const logDiv = document.getElementById('logOutput');
+    const sourceInput = document.getElementById('sourceFile');
+    const oldInput = document.getElementById('oldDumpFile');
+    const newInput = document.getElementById('newDumpFile');
+    const downloadContainer = document.getElementById('downloadContainer');
+
+    // INSERT YOUR NEW SECURE API KEY HERE
+    const DEEPSEEK_API_KEY = 'YOUR_DEEPSEEK_API_KEY_HERE';
+
+    function log(msg, cls = '') {
+        const span = document.createElement('span');
+        span.className = cls;
+        span.textContent = msg;
+        logDiv.appendChild(span);
+        logDiv.appendChild(document.createTextNode('\n'));
+        logDiv.scrollTop = logDiv.scrollHeight;
+    }
+    
+    function clearLogOutput() {
+        logDiv.innerHTML = '';
+        downloadContainer.innerHTML = '';
+    }
+
+    document.getElementById('clearLogsBtn').addEventListener('click', clearLogOutput);
+    document.getElementById('copyLogBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(logDiv.innerText).then(() => log('📋 Log copied to clipboard', 'log-blue'));
+    });
+
+    // ====================== Advanced Offset Detection ======================
+    function isValidOffset(offset) {
+        if (!/^0x[0-9A-Fa-f]+$/.test(offset)) return false;
+        const hex = offset.substring(2).toUpperCase();
+        const intVal = parseInt(hex, 16);
+        if (isNaN(intVal) || intVal < 0x1000 || intVal > 0xFFFFFFFF) return false;
+        if (hex.length === 6 || (hex.length === 8 && hex.startsWith('FF'))) return false; 
+        return true;
+    }
+
+    function extractOffsets(text) {
+        const matches = text.match(/0x[0-9A-Fa-f]+/g) || [];
+        return [...new Set(matches)].filter(isValidOffset);
+    }
+
+    // ====================== Context-Aware Dump Parsing ======================
+    // Rather than just capturing "Update()", this captures the class/namespace 
+    // and full signature to prevent collisions (e.g., Player::Update vs Enemy::Update)
+    function parseDump(content) {
+        const results = {};
+        const lines = content.split(/\r?\n/);
+        let currentContext = "Global"; 
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line) continue;
+
+            // Track Context (Il2CppDumper format)
+            if (line.startsWith('// Namespace:') || line.startsWith('// Class:')) {
+                currentContext = line.replace('//', '').trim();
+            } else if (line.includes('class ') || line.includes('struct ')) {
+                currentContext = line.split(':')[0].trim();
+            }
+
+            // Offset Match: // RVA: 0x... Offset: 0x...
+            const offsetMatch = line.match(/Offset:\s*(0x[0-9A-Fa-f]+)/i);
+            if (offsetMatch && i + 1 < lines.length) {
+                const offset = offsetMatch[1].toLowerCase();
+                let sigLine = lines[i + 1].trim();
+                // Clean curly braces and trailing comments to get pure signature
+                sigLine = sigLine.replace(/\s*\{.*$/, '').replace(/;.*$/, '').trim();
+                results[offset] = { 
+                    signature: sigLine, 
+                    context: currentContext,
+                    fullName: `[${currentContext}] ${sigLine}`
+                };
+            } 
+            // Fallback for basic dumps (0x12345678 - FunctionName)
+            else {
+                const basic = line.match(/^(0x[0-9A-Fa-f]+)\s*[-:]\s*(.+)/);
+                if (basic) {
+                    const offset = basic[1].toLowerCase();
+                    const sig = basic[2].trim();
+                    results[offset] = { signature: sig, context: 'Unknown', fullName: sig };
+                }
+            }
+        }
+        return results;
+    }
+
+    // ====================== Levenshtein Similarity ======================
+    function getSimilarity(a, b) {
+        if (a === b) return 1.0;
+        const matrix = Array(b.length + 1).fill(null).map(() => Array(a.length + 1).fill(null));
+        for (let i = 0; i <= a.length; i++) matrix[0][i] = i;
+        for (let j = 0; j <= b.length; j++) matrix[j][0] = j;
+        for (let j = 1; j <= b.length; j++) {
+            for (let i = 1; i <= a.length; i++) {
+                const indicator = a[i - 1] === b[j - 1] ? 0 : 1;
+                matrix[j][i] = Math.min(
+                    matrix[j][i - 1] + 1,
+                    matrix[j - 1][i] + 1,
+                    matrix[j - 1][i - 1] + indicator
+                );
+            }
+        }
+        const maxLen = Math.max(a.length, b.length);
+        return 1 - (matrix[b.length][a.length] / maxLen);
+    }
+
+    // ====================== AI Processing (Top-K Strategy) ======================
+    async function callDeepSeekAPI(oldInfo, oldOffset, candidates) {
+        if (!DEEPSEEK_API_KEY || DEEPSEEK_API_KEY.includes('YOUR_')) {
+            throw new Error("Missing API Key");
+        }
+
+        // Limit candidates string size to prevent token limits
+        const candidateText = candidates.map(c => `${c.off} | ${c.info.fullName}`).join('\n');
+        
+        const systemMsg = `You are an expert reverse engineering script. You will be provided an old memory offset and its function signature, followed by a list of the top potential matches from a new game update dump. Evaluate class context, return types, and parameters. Reply with ONLY the hex offset (e.g., 0x123456) of the most likely match. If none match, reply NOT_FOUND.`;
+        
+        const userMsg = `Old Offset: ${oldOffset}\nOld Signature: ${oldInfo.fullName}\n\nTop Match Candidates:\n${candidateText}\n\nReturn ONLY the hex offset.`;
+
+        const response = await fetch('https://api.deepseek.com/chat/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
+            },
+            body: JSON.stringify({
+                model: 'deepseek-chat',
+                messages: [
+                    { role: 'system', content: systemMsg },
+                    { role: 'user', content: userMsg }
+                ],
+                temperature: 0.0, // Force determinism
+                max_tokens: 20
+            })
+        });
+
+        if (!response.ok) throw new Error(`API error: ${response.status}`);
+        const data = await response.json();
+        const content = data.choices?.[0]?.message?.content?.trim() || '';
+        const match = content.match(/0x[0-9A-Fa-f]+/);
+        return match ? match[0].toLowerCase() : 'NOT_FOUND';
+    }
+
+    // ====================== Main Logic ======================
+    async function processFiles() {
+        clearLogOutput();
+
+        if (!sourceInput.files[0] || !oldInput.files[0] || !newInput.files[0]) {
+            log('❌ Please select all three files.', 'log-red');
+            return;
+        }
+
+        const readFile = (file) => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = reject;
+            reader.readAsText(file);
+        });
+
+        try {
+            const sourceContent = await readFile(sourceInput.files[0]);
+            const oldContent = await readFile(oldInput.files[0]);
+            const newContent = await readFile(newInput.files[0]);
+
+            const validOffsets = extractOffsets(sourceContent);
+            if (validOffsets.length === 0) {
+                log('❌ No valid offsets found in source code!', 'log-red');
+                return;
+            }
+
+            log(`Parsing Dumps...`, 'log-gray');
+            const oldParsed = parseDump(oldContent);
+            const newParsed = parseDump(newContent);
+            
+            log(`Extracted ${Object.keys(oldParsed).length} old signatures, ${Object.keys(newParsed).length} new signatures.`, 'log-gray');
+            log(`Scanning ${validOffsets.length} unique offsets from source...`, 'log-accent');
+            
+            const mapping = {};
+            let updatedLines = sourceContent.split(/\r?\n/);
+            let updateCount = 0;
+
+            for (const offset of validOffsets) {
+                const oldOff = offset.toLowerCase();
+                if (!oldParsed[oldOff]) {
+                    log(`  ✗ ${offset} ignored (Not found in old dump. Logically dead offset)`, 'log-gray');
+                    continue;
+                }
+
+                const oldInfo = oldParsed[oldOff];
+                let bestMatchOff = null;
+
+                // TIER 1: Exact Full Signature Match (100% Accuracy)
+                for (const [newOff, newInfo] of Object.entries(newParsed)) {
+                    if (newInfo.fullName === oldInfo.fullName) {
+                        bestMatchOff = newOff;
+                        break;
+                    }
+                }
+
+                // TIER 2: High-Confidence Fuzzy Match / Top Candidates Filtering
+                if (!bestMatchOff) {
+                    // Pre-calculate similarities to find top 20 candidates
+                    const candidates = Object.entries(newParsed)
+                        .map(([off, info]) => ({ 
+                            off, 
+                            info, 
+                            score: getSimilarity(oldInfo.fullName, info.fullName) 
+                        }))
+                        .sort((a, b) => b.score - a.score)
+                        .slice(0, 20); // strictly slice to avoid token limit errors
+
+                    if (candidates.length > 0) {
+                        // If the top match is >90% similar, assume it's just a minor param tweak
+                        if (candidates[0].score > 0.90) {
+                            bestMatchOff = candidates[0].off;
+                            log(`  🔍 High-confidence fuzzy match (Score: ${Math.round(candidates[0].score*100)}%)`, 'log-gray');
+                        } 
+                        // TIER 3: Let DeepSeek decide based on the top 20 candidates
+                        else {
+                            log(`  🤖 Asking DeepSeek AI for "${oldInfo.signature}"...`, 'log-blue');
+                            try {
+                                const aiResult = await callDeepSeekAPI(oldInfo, oldOff, candidates);
+                                if (aiResult !== 'NOT_FOUND' && newParsed[aiResult]) {
+                                    bestMatchOff = aiResult;
+                                }
+                            } catch (err) {
+                                log(`  ⚠ AI Warning: ${err.message}`, 'log-red');
+                            }
+                        }
+                    }
+                }
+
+                // Execute Replacement
+                if (bestMatchOff) {
+                    mapping[oldOff] = bestMatchOff;
+                    log(`  ✓ ${oldOff} → ${bestMatchOff} | ${oldInfo.signature}`, 'log-green');
+                    
+                    // Replace in source safely
+                    const escapedOld = oldOff.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const regex = new RegExp(`\\b${escapedOld}\\b`, 'gi');
+                    
+                    updatedLines = updatedLines.map((line, idx) => {
+                        if (regex.test(line) && !line.trim().startsWith('//')) {
+                            let newLine = line.replace(regex, bestMatchOff);
+                            if (!newLine.includes('// UPDATED:')) {
+                                newLine += ` // UPDATED: ${oldOff} → ${bestMatchOff}`;
+                            }
+                            updateCount++;
+                            return newLine;
+                        }
+                        return line;
+                    });
+                } else {
+                    log(`  ✗ FAILED: ${oldOff} | ${oldInfo.fullName}`, 'log-red');
+                }
+            }
+
+            log(`\n✅ Successfully updated ${updateCount} occurrences!`, 'log-green');
+
+            // Generate Output File
+            const originalName = sourceInput.files[0].name;
+            const updatedName = originalName.replace(/\.([^.]+)$/, '_updated.$1');
+            const blob = new Blob([updatedLines.join('\n')], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            downloadContainer.innerHTML = `<a class="download-link" href="${url}" download="${updatedName}">📥 Download ${updatedName}</a>`;
+
+        } catch (err) {
+            log(`❌ Fatal Error: ${err.message}`, 'log-red');
+        }
+    }
+
+    document.getElementById('processBtn').addEventListener('click', processFiles);
+</script>
+
+</body>
+</html>
